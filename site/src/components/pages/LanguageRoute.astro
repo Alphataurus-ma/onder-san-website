@@ -1,0 +1,13 @@
+---
+import LandingPageView from "../LandingPageView.astro";
+import { SERVICE_PAGES } from "../../lib/content/service-pages";
+import { LANGUAGE_PAGES } from "../../lib/content/language-pages";
+
+interface Props { slug: string }
+const page = LANGUAGE_PAGES.find((p) => p.slug === Astro.props.slug)!;
+const related = [
+  ...LANGUAGE_PAGES.filter((p) => p.slug !== page.slug).map((p) => ({ href: `/diller/${p.slug}`, label: p.h1 })),
+  ...[SERVICE_PAGES[0], SERVICE_PAGES[4]].map((p) => ({ href: `/hizmetler/${p.slug}`, label: p.h1 })),
+];
+---
+<LandingPageView page={page} crumb={{ name: "Diller", path: "/#diller" }} path={`/diller/${page.slug}`} related={related} />

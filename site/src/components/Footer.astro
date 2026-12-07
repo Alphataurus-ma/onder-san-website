@@ -1,0 +1,42 @@
+---
+import { EMAIL, WHATSAPP_DISPLAY, whatsappUrl } from "../lib/contact";
+import { SERVICE_PAGES } from "../lib/content/service-pages";
+import { LANGUAGE_PAGES } from "../lib/content/language-pages";
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-white">
+  <div class="px-5 md:px-10 py-14 grid gap-10 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
+    <div>
+      <img src="/logo-koyu.svg" alt="Önder San Tercüme" class="h-14 w-auto" width="245" height="70" loading="lazy" />
+      <p class="mt-4 max-w-sm text-white/80">Yeminli ve noter onaylı tercüme, 1982'den beri. Dünyanın tüm dillerinde yazılı ve sözlü tercüme hizmeti.</p>
+    </div>
+    <div>
+      <p class="font-bold mb-3 text-accent">İletişim</p>
+      <ul class="space-y-2 text-white/90">
+        <li><a class="hover:text-accent" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp: {WHATSAPP_DISPLAY}</a></li>
+        <li><a class="hover:text-accent" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold mb-3 text-accent">Hizmetler</p>
+      <ul class="space-y-2 text-white/90">
+        {SERVICE_PAGES.map((p) => <li><a class="hover:text-accent" href={`/hizmetler/${p.slug}`}>{p.h1}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold mb-3 text-accent">Diller</p>
+      <ul class="space-y-2 text-white/90">
+        {LANGUAGE_PAGES.map((p) => <li><a class="hover:text-accent" href={`/diller/${p.slug}`}>{p.h1}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold mb-3 text-accent">Bağlantılar</p>
+      <ul class="space-y-2 text-white/90">
+        <li><a class="hover:text-accent" href="/sss">Sık sorulan sorular</a></li>
+        <li><a class="hover:text-accent" href="/#teklif">Teklif al</a></li>
+        <li><a class="hover:text-accent" href="/kvkk">KVKK Aydınlatma Metni</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/15 px-5 md:px-10 py-5 text-sm text-white/70">© {year} Önder San Tercüme. Tüm hakları saklıdır.</div>
+</footer>

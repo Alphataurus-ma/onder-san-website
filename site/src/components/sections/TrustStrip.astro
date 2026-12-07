@@ -1,0 +1,18 @@
+---
+const items = [
+  { big: "1982", small: "yılından beri dil hizmeti" },
+  { big: "Tüm diller", small: "uluslararası tercüman ağı" },
+  { big: "6 ofis", small: "Türkiye, İsviçre, Almanya, ABD, İngiltere" },
+  { big: "Resmî onay", small: "noter, konsolosluk, vilayet, kaymakamlık" },
+];
+---
+<section class="px-5 md:px-10 py-16 md:py-20">
+  <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+    {items.map((it, i) => (
+      <li data-reveal data-delay={String(i)} class="border-l-4 border-accent pl-5">
+        <p class="font-display text-3xl md:text-4xl font-semibold text-ink">{it.big}</p>
+        <p class="mt-1 text-muted-foreground">{it.small}</p>
+      </li>
+    ))}
+  </ul>
+</section>

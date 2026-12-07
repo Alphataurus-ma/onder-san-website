@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { EMAIL } from "../lib/contact";
+const updated = "2 Aralık 2026";
+---
+<Layout title="KVKK Aydınlatma Metni | Önder San Tercüme" description="Önder San Tercüme kişisel verilerin korunması aydınlatma metni ve açık rıza metni.">
+  <section class="bg-ink text-white px-5 md:px-10 pt-36 pb-14">
+    <p class="eyebrow !text-accent">Kişisel verilerin korunması</p>
+    <h1 class="mt-3 text-4xl md:text-5xl font-semibold">KVKK Aydınlatma ve Açık Rıza Metni</h1>
+    <p class="mt-4 text-white/80">Son güncelleme: {updated}</p>
+  </section>
+  <article class="px-5 md:px-10 py-14 max-w-[75ch] space-y-8 text-lg">
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">1. Veri sorumlusu</h2>
+      <p class="mt-2">6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu Önder San Tercüme'dir. İletişim: <a class="text-primary underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">2. İşlenen kişisel veriler</h2>
+      <ul class="mt-2 list-disc pl-6 space-y-1">
+        <li>Kimlik bilgileri: ad, soyad.</li>
+        <li>İletişim bilgileri: e-posta adresi, telefon numarası.</li>
+        <li>Tercüme için ilettiğiniz belgeler ve bu belgelerde yer alan kişisel veriler (örneğin pasaport, diploma, sözleşme içerikleri).</li>
+        <li>Talebinize ilişkin bilgiler: dil çifti, hizmet türü, onay türü, teslim tarihi ve notlarınız.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">3. İşleme amaçları</h2>
+      <p class="mt-2">Kişisel verileriniz; tercüme teklifinin hazırlanması, talebinizle ilgili sizinle iletişim kurulması, tercüme ve onay hizmetinin yerine getirilmesi, faturalandırma ve yasal yükümlülüklerin yerine getirilmesi amaçlarıyla işlenir.</p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">4. Hukuki sebepler</h2>
+      <p class="mt-2">Verileriniz KVKK m.5/2-c (bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması), m.5/2-ç (hukuki yükümlülüğün yerine getirilmesi) ve gerekli hâllerde m.5/1 kapsamında açık rızanıza dayanılarak işlenir. Belgelerinizde özel nitelikli kişisel veri bulunması hâlinde bu veriler m.6 kapsamında açık rızanıza dayanılarak işlenir.</p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">5. Aktarım</h2>
+      <p class="mt-2">Web sitemiz ve iletişim altyapımız Wix.com Ltd. tarafından sağlanmaktadır; ilettiğiniz bilgiler ve belgeler bu altyapı kapsamında yurt dışında bulunan sunucularda saklanabilir. Bu aktarım KVKK m.9 kapsamında açık rızanıza dayanır. Verileriniz ayrıca hizmetin gerektirdiği ölçüde noterlik, konsolosluk ve ilgili kamu kurumlarıyla ve yasal olarak yetkili mercilerle paylaşılabilir.</p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">6. Saklama süresi</h2>
+      <p class="mt-2">Belgeleriniz ve talep kayıtlarınız iş tamamlandığında arşivlenir ve ilgili mevzuatta öngörülen süreler boyunca saklanır. Bu sürelerin sonunda silinir, yok edilir veya anonim hâle getirilir.</p>
+    </section>
+    <section>
+      <h2 class="text-2xl font-semibold text-ink">7. Haklarınız</h2>
+      <p class="mt-2">KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işleme amacını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuca itiraz etme ve zarara uğramanız hâlinde tazminat talep etme haklarına sahipsiniz.</p>
+      <p class="mt-2">Başvurularınızı <a class="text-primary underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> adresine iletebilirsiniz. Başvurular en geç otuz gün içinde ücretsiz olarak sonuçlandırılır.</p>
+    </section>
+    <section class="rounded-lg bg-secondary p-6">
+      <h2 class="text-2xl font-semibold text-ink">Açık rıza metni</h2>
+      <p class="mt-2">Teklif formunu gönderirken onay kutusunu işaretleyerek; bu aydınlatma metnini okuduğumu, tercüme teklifi ve hizmeti amacıyla ilettiğim kimlik ve iletişim bilgilerimin ve belgelerimin (belgelerdeki özel nitelikli kişisel veriler dâhil) işlenmesine ve Wix altyapısı aracılığıyla yurt dışındaki sunucularda saklanmasına açık rıza verdiğimi kabul ederim.</p>
+    </section>
+  </article>
+</Layout>

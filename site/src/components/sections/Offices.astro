@@ -1,0 +1,31 @@
+---
+import { EMAIL, OFFICES, WHATSAPP_DISPLAY, whatsappUrl } from "../../lib/contact";
+---
+<section id="iletisim" class="px-5 md:px-10 py-20 md:py-28">
+  <div class="grid lg:grid-cols-[1fr_1.6fr] gap-12">
+    <div data-reveal>
+      <p class="eyebrow">İletişim</p>
+      <h2 class="mt-3 text-4xl md:text-5xl font-semibold text-ink">Altı ofis, tek adres</h2>
+      <p class="mt-5 text-lg text-muted-foreground">Size en yakın ofisi arayın ya da WhatsApp'tan yazın.</p>
+      <div class="mt-8 space-y-3">
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="flex items-center justify-between gap-4 rounded-lg bg-primary text-white px-6 py-5 hover:bg-ink transition-colors">
+          <span><span class="block text-sm text-white/80">WhatsApp</span><span class="font-display text-2xl">{WHATSAPP_DISPLAY}</span></span><span aria-hidden="true" class="text-2xl">→</span>
+        </a>
+        <a href={`mailto:${EMAIL}`} class="flex items-center justify-between gap-4 rounded-lg border border-border bg-white px-6 py-5 hover:border-primary transition-colors">
+          <span><span class="block text-sm text-muted-foreground">E-posta</span><span class="font-display text-lg sm:text-xl text-ink [overflow-wrap:anywhere]">{EMAIL}</span></span><span aria-hidden="true" class="text-2xl text-primary">→</span>
+        </a>
+      </div>
+    </div>
+    <ul class="grid sm:grid-cols-2 gap-4 content-start">
+      {OFFICES.map((o, i) => (
+        <li data-reveal data-delay={String(i % 3)}>
+          <a href={`tel:${o.tel}`} class="block rounded-lg bg-white border border-border p-6 hover:border-primary hover:shadow-lg hover:shadow-ink/10 transition-all">
+            <span class="eyebrow">{o.country}</span>
+            <span class="mt-1 block font-display text-2xl font-semibold text-ink">{o.label} ofis</span>
+            <span class="mt-2 block text-lg text-foreground">{o.phone}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

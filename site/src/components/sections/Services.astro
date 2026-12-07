@@ -1,0 +1,21 @@
+---
+import { SERVICES } from "../../lib/services";
+---
+<section id="hizmetler" class="px-5 md:px-10 py-20 md:py-28 bg-white">
+  <div class="max-w-3xl" data-reveal>
+    <p class="eyebrow">Hizmetler</p>
+    <h2 class="mt-3 text-4xl md:text-5xl font-semibold text-ink">Resmî belgeden canlı toplantıya, her tercüme ihtiyacı</h2>
+  </div>
+  <ul class="mt-14 grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+    {SERVICES.map((s, i) => (
+      <li data-reveal data-delay={String(i % 3)}>
+        <a href={`/hizmetler/${s.slug}`} class="service-card group block h-full rounded-lg border border-border bg-background p-7 hover:border-primary hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 transition-all">
+          <svg class="h-11 w-11 text-primary" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+          <h3 class="mt-5 text-2xl font-semibold text-ink">{s.title}</h3>
+          <p class="mt-2 text-muted-foreground">{s.text}</p>
+          <span class="mt-5 inline-flex items-center gap-2 font-bold text-primary">Ayrıntılı bilgi <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

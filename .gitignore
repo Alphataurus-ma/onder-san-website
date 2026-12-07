@@ -1,0 +1,13 @@
+node_modules/
+.wix/
+dist/
+.astro/
+.env*
+.agents
+**/.claude/skills
+**/.claude/settings.local.json
+.gemini
+.wrangler
+npm-install.log
+.install-exit
+seed-result.log

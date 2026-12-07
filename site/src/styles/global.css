@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Önder San Tercüme — palette chosen by the owner:
+   #012538 navy · #1B768E teal · #FB9833 orange · #FCEFEF blush white · #4D555B slate.
+   Text pairs checked for WCAG 4.5:1: navy on #FCEFEF and on white, white on navy and teal,
+   navy on orange, orange on navy, slate on #FCEFEF. Orange is never text on light surfaces. */
+@theme {
+  --color-background: #FCEFEF;
+  --color-foreground: #012538;
+  --color-ink: #012538;
+  --color-primary: #1B768E;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #FB9833;
+  --color-sheen: #1B768E;
+  --color-robin: #9CCBD8;
+  --color-secondary: #F6E2E2;
+  --color-secondary-foreground: #012538;
+  --color-muted-foreground: #4D555B;
+  --color-border: #EBD5D5;
+  --color-destructive: #B3261E;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-control: 9999px;
+
+  --font-sans: 'Wix Madefor Text', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  .rounded-control { border-radius: var(--radius-control); }
+
+  /* Scroll reveal: hidden only when JS runs (html.js), so content never stays invisible. */
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+  .js [data-reveal][data-delay="1"] { transition-delay: .1s; }
+  .js [data-reveal][data-delay="2"] { transition-delay: .2s; }
+  .js [data-reveal][data-delay="3"] { transition-delay: .3s; }
+
+  .marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .float { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px) rotate(-2deg); } }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Önder San Tercüme",
+  "short_name": "Önder San",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FCEFEF",
+  "theme_color": "#012538",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

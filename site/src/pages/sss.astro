@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FaqList from "../components/FaqList.astro";
+import Quote from "../components/sections/Quote.astro";
+import { FAQ_GROUPS } from "../lib/content/faq";
+import { breadcrumbLd, faqLd } from "../lib/seo";
+
+const all = FAQ_GROUPS.flatMap((g) => g.items);
+---
+<Layout
+  title="Sık Sorulan Sorular: Yeminli Tercüme | Önder San"
+  description="Yeminli tercüme, noter onayı, apostil, belge gönderme, fiyat ve teslim süresi hakkında sık sorulan sorular ve cevapları."
+  extraJsonLd={[breadcrumbLd([{ name: "Ana sayfa", path: "/" }, { name: "Sık sorulan sorular", path: "/sss" }]), faqLd(all)]}
+>
+  <section class="bg-ink text-white px-5 md:px-10 pt-32 pb-14 md:pt-40">
+    <nav aria-label="Konum" class="text-sm text-white/70"><a href="/" class="hover:text-accent">Ana sayfa</a> <span aria-hidden="true">/</span> Sık sorulan sorular</nav>
+    <p class="mt-8 eyebrow !text-accent">Yardım</p>
+    <h1 class="mt-4 text-[2.5rem] sm:text-5xl font-semibold">Sık sorulan sorular</h1>
+    <p class="mt-5 text-lg text-white/85 max-w-2xl">Yeminli tercüme, onay türleri ve teklif süreci hakkında merak edilenler. Cevabını bulamadığınız sorular için WhatsApp'tan yazabilirsiniz.</p>
+  </section>
+  <section class="px-5 md:px-10 py-16 md:py-20">
+    <div class="max-w-4xl space-y-14">
+      {FAQ_GROUPS.map((g) => (
+        <div>
+          <h2 class="text-3xl font-semibold text-ink mb-6">{g.title}</h2>
+          <FaqList faqs={g.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <Quote />
+</Layout>

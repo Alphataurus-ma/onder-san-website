@@ -1,0 +1,41 @@
+---
+import { whatsappUrl } from "../lib/contact";
+const links = [
+  { href: "/#hizmetler", label: "Hizmetler" },
+  { href: "/#nasil", label: "Nasıl çalışır" },
+  { href: "/#hakkimizda", label: "Hakkımızda" },
+  { href: "/sss", label: "SSS" },
+  { href: "/#iletisim", label: "İletişim" },
+];
+---
+<header id="ust" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-background/0" data-header>
+  <div class="flex items-center justify-between gap-6 px-5 md:px-10 h-[76px]">
+    <a href="/" class="shrink-0" aria-label="Önder San Tercüme ana sayfa">
+      <img src="/logo-koyu.svg" alt="Önder San Tercüme" class="h-10 sm:h-12 w-auto logo-dark" width="210" height="60" />
+      <img src="/logo.svg" alt="" aria-hidden="true" class="h-10 sm:h-12 w-auto logo-light hidden" width="210" height="60" />
+    </a>
+    <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-8 text-[15px] font-semibold">
+      {links.map((l) => <a href={l.href} class="nav-link hover:text-accent transition-colors">{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href={whatsappUrl()} target="_blank" rel="noopener" class="hidden sm:inline-flex nav-link font-semibold text-[15px] hover:text-accent">WhatsApp</a>
+      <a href="/#teklif" class="whitespace-nowrap rounded-control bg-accent text-foreground font-bold px-4 sm:px-5 py-2.5 text-sm sm:text-[15px] hover:bg-white transition-colors">Belgeni Gönder</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header { color: #fff; }
+  header.scrolled { background: rgb(252 239 239 / .94); backdrop-filter: blur(10px); color: var(--color-foreground); box-shadow: 0 1px 0 var(--color-border); }
+  header.scrolled .logo-dark { display: none; }
+  header.scrolled .logo-light { display: block; }
+  header.scrolled a.bg-accent:hover { background: var(--color-primary); color: #fff; }
+  header.scrolled .nav-link:hover { color: var(--color-primary); }
+</style>
+
+<script>
+  const h = document.querySelector<HTMLElement>("[data-header]");
+  const onScroll = () => h?.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
