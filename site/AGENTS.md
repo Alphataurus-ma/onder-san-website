@@ -26,8 +26,12 @@ keep those records when DNS moves.
 
 - Astro `output: "static"`, `build.format: "file"`, `trailingSlash: "never"`, so URLs have no
   trailing slash and match the canonical URLs in `src/lib/seo.ts`. React only for the form island.
-  Tailwind v4 with brand tokens in `src/styles/global.css` `@theme` (navy #012538, teal #1B768E,
-  orange #FB9833, bg #FCEFEF). `@astrojs/sitemap` writes `sitemap-index.xml`; `public/robots.txt`
+  Tailwind v4 with brand tokens in `src/styles/global.css` `@theme` (navy #1A2E40, steel #4B6B88,
+  sage #5D7260, sand #DECBB7, charcoal #2C2E35, ochre #C89241, bg #F7F4EF).
+- Logo: A1 seal (glasses, moustache, "1982" mouth). Sources and generator output live in
+  `design/logos/rozet/` (`a1-*.svg`); copied to `public/logo.svg`, `logo-koyu.svg`,
+  `simge-koyu.svg`, `icons/logo-simge.svg` and the text-free `icons/simge.svg` (PNG icons and
+  `public/og-image.png` are rendered from it with sharp; OG source `design/share/og-a1.svg`). `@astrojs/sitemap` writes `sitemap-index.xml`; `public/robots.txt`
   points to it.
 - `src/pages/index.astro` is a one-page scroll composed of `components/sections/*`; anchors
   (`#hizmetler`, `#iletisim`, …) are linked from the header and redirects.

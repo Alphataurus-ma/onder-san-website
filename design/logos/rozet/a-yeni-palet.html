@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Önder San — A · Klasik mühür, yeni palet</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Inter, Arial, sans-serif; background: #F7F4EF; color: #2C2E35; }
+  header { padding: 28px 32px 8px; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: #1A2E40; }
+  p.lead { margin: 0; color: #555; max-width: 860px; }
+  .swatches { display: flex; gap: 8px; padding: 14px 32px 4px; flex-wrap: wrap; }
+  .swatches div { width: 120px; font-size: 12px; } .swatches i { display: block; height: 38px; border-radius: 8px; margin-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 16px 32px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; color: #1A2E40; } .card p { font-size: 13px; color: #666; margin: 0 0 12px; }
+  .stage { border-radius: 10px; display: grid; place-items: center; padding: 18px; min-height: 250px; }
+  .stage svg { width: 100%; max-width: 240px; height: auto; }
+  .card.wide .stage { min-height: 160px; } .card.wide .stage svg { max-width: 620px; }
+  .small { display: flex; gap: 14px; align-items: center; margin-top: 10px; font-size: 12px; color: #777; }
+  .small svg { width: 40px; height: 40px; } .small svg.s2 { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>A · Klasik mühür — yeni palet</h1>
+  <p class="lead">Gönderdiğiniz "Professional Color Palette" renkleriyle. Ana öneri A1; diğerleri aynı mührün farklı renk dağılımları. Altta sitenin üst menüsü için yatay kullanım var.</p>
+</header>
+<div class="swatches" id="sw"></div>
+<div class="grid" id="grid"></div>
+<script>
+const C = { navy: "#1A2E40", steel: "#4B6B88", sage: "#5D7260", sand: "#DECBB7", charcoal: "#2C2E35", ochre: "#C89241", paper: "#F7F4EF" };
+const NAMES = { navy: "Midnight Navy", steel: "Steel Blue", sage: "Forest Sage", sand: "Warm Sand", charcoal: "Charcoal", ochre: "Golden Ochre" };
+document.getElementById("sw").innerHTML = Object.entries(NAMES).map(([k, n]) => `<div><i style="background:${C[k]}"></i>${n}<br>${C[k]}</div>`).join("");
+
+function face(line, moustache) {
+  return `<g transform="translate(-100 -95)">
+    <g fill="none" stroke="${line}" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="6.5" d="M45 56 L96 60 Q99 60 98 64 L93 82 Q91 88 85 88 L59 88 Q52 88 50 82 L44 60 Q43 56 45 56 Z"/>
+      <path stroke-width="6.5" d="M155 56 L104 60 Q101 60 102 64 L107 82 Q109 88 115 88 L141 88 Q148 88 150 82 L156 60 Q157 56 155 56 Z"/>
+      <path stroke-width="12" d="M46 57 L95 61 M154 57 L105 61"/>
+      <path stroke-width="6" d="M97 65 Q100 61 103 65"/>
+    </g>
+    <g transform="translate(100 118) scale(.62) translate(-100 -163)">
+      <path fill="${moustache}" d="M100 156 C90 143 70 142 55 154 C43 164 28 168 17 157 C13 175 33 189 58 184 C77 180 91 171 100 165 C109 171 123 180 142 184 C167 189 187 175 183 157 C172 168 157 164 145 154 C130 142 110 143 100 156 Z"/>
+      <path d="M17 157 C14 149 19 142 26 143 M183 157 C186 149 181 142 174 143" fill="none" stroke="${moustache}" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>`;
+}
+let uid = 0;
+function ring(r, top, bottom, color, size) {
+  const id = `t${uid++}`;
+  return `<defs><path id="${id}a" d="M ${-r} 0 A ${r} ${r} 0 0 1 ${r} 0"/><path id="${id}b" d="M ${-r} 0 A ${r} ${r} 0 0 0 ${r} 0"/></defs>
+    <text fill="${color}" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size}" letter-spacing="4"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+    <text fill="${color}" font-family="'Segoe UI', Inter, Arial, sans-serif" font-weight="600" font-size="${size*0.78}" letter-spacing="5" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${bottom}</textPath></text>`;
+}
+const star = (x, y, r, c) => `<polygon fill="${c}" points="${Array.from({ length: 10 }, (_, i) => { const a = -Math.PI/2 + i*Math.PI/5, rr = i % 2 ? r*.45 : r; return `${(x+rr*Math.cos(a)).toFixed(1)},${(y+rr*Math.sin(a)).toFixed(1)}`; }).join(" ")}"/>`;
+
+// ring = outer band, line = thin rules + stars, text = ring text, inner = centre disc, glasses, moustache, year
+function sealA(s) {
+  return `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Önder San Tercüme logosu">
+    <circle r="116" fill="${s.ring}"/><circle r="108" fill="none" stroke="${s.line}" stroke-width="2.5"/>
+    <circle r="74" fill="none" stroke="${s.line}" stroke-width="2.5"/><circle r="70" fill="${s.inner}"/>
+    ${ring(86, "ÖNDER SAN", "YEMİNLİ TERCÜME", s.text, 20)}
+    ${star(-90, 8, 6, s.line)}${star(90, 8, 6, s.line)}
+    <g transform="translate(0 2) scale(.95)">${face(s.glasses, s.moustache)}</g>
+    <text y="56" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="${s.year}">1982</text>
+  </svg>`;
+}
+const SCHEMES = [
+  { k: "A1", t: "Önerilen: lacivert · kum · okra", d: "Lacivert halka, kum rengi iç daire, okra bıyık ve çizgiler. En dengeli, kurumsal ve sıcak.", bg: C.paper,
+    s: { ring: C.navy, line: C.ochre, text: C.sand, inner: C.sand, glasses: C.navy, moustache: C.ochre, year: C.navy } },
+  { k: "A2", t: "Lacivert · çelik mavi", d: "İç daire çelik mavisi; daha serin ve teknik bir his.", bg: C.paper,
+    s: { ring: C.navy, line: C.ochre, text: C.paper, inner: C.steel, glasses: C.paper, moustache: C.ochre, year: C.paper } },
+  { k: "A3", t: "Adaçayı yeşili", d: "Dış halka adaçayı yeşili; daha yumuşak, doğal ve sakin.", bg: C.paper,
+    s: { ring: C.sage, line: C.sand, text: C.paper, inner: C.paper, glasses: C.navy, moustache: C.ochre, year: C.sage } },
+  { k: "A4", t: "Antrasit · okra (koyu zemin)", d: "Koyu zemin ve sosyal medya profili için: antrasit halka, okra vurgu.", bg: C.charcoal,
+    s: { ring: C.charcoal, line: C.ochre, text: C.ochre, inner: C.navy, glasses: C.sand, moustache: C.ochre, year: C.sand } },
+  { k: "A5", t: "Tek renk lacivert", d: "Antetli kâğıt, kaşe ve tek renkli baskı için.", bg: "#fff",
+    s: { ring: C.navy, line: C.paper, text: C.paper, inner: "#fff", glasses: C.navy, moustache: C.navy, year: C.navy } },
+  { k: "A6", t: "Ters (kum zemin)", d: "Açık zemin üzerinde çizgisel versiyon; kum halka, lacivert yazı.", bg: "#fff",
+    s: { ring: C.sand, line: C.navy, text: C.navy, inner: C.paper, glasses: C.navy, moustache: C.ochre, year: C.navy } },
+];
+function lockup(s, textColor, subColor, rule) {
+  return `<svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100 100) scale(.78)">${sealA(s).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
+    <text x="210" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${textColor}">Önder San</text>
+    <path d="M212 116 h330" stroke="${rule}" stroke-width="2.5"/>
+    <text x="213" y="148" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="7" fill="${subColor}">YEMİNLİ TERCÜME</text>
+  </svg>`;
+}
+const cards = SCHEMES.map((x) => {
+  const svg = sealA(x.s);
+  return `<div class="card"><h2>${x.k} · ${x.t}</h2><p>${x.d}</p><div class="stage" style="background:${x.bg}">${svg}</div>
+    <div class="small">Küçük: ${svg.replace("<svg", '<svg class="s1"')} ${svg.replace("<svg", '<svg class="s2"')}</div></div>`;
+});
+cards.push(`<div class="card wide"><h2>Yatay kullanım · A1 (açık zemin)</h2><p>Sitenin üst menüsü için.</p><div class="stage" style="background:#fff">${lockup(SCHEMES[0].s, C.navy, C.steel, C.ochre)}</div></div>`);
+cards.push(`<div class="card wide"><h2>Yatay kullanım · A1 (koyu zemin)</h2><p>Altbilgi veya koyu bölümler için.</p><div class="stage" style="background:${C.navy}">${lockup({ ...SCHEMES[0].s, ring: C.charcoal }, C.sand, C.ochre, C.ochre)}</div></div>`);
+document.getElementById("grid").innerHTML = cards.join("");
+</script>
+</body>
+</html>

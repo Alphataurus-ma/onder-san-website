@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Önder San — rozet logo alternatifleri</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Inter, Arial, sans-serif; background: #f4f4f2; color: #1d1d1d; }
+  header { padding: 28px 32px 8px; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  p.lead { margin: 0; color: #555; max-width: 820px; }
+  .palettes { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 32px; }
+  .palettes button { border: 2px solid transparent; border-radius: 10px; padding: 8px 12px; background: #fff; cursor: pointer; font: inherit; display: flex; align-items: center; gap: 8px; }
+  .palettes button.on { border-color: #1d1d1d; }
+  .sw { display: inline-flex; } .sw i { width: 18px; height: 18px; display: block; }
+  .sw i:first-child { border-radius: 4px 0 0 4px; } .sw i:last-child { border-radius: 0 4px 4px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 8px 32px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .card h2 { font-size: 15px; margin: 0 0 4px; } .card p { font-size: 13px; color: #666; margin: 0 0 12px; }
+  .stage { border-radius: 10px; display: grid; place-items: center; padding: 18px; min-height: 250px; }
+  .stage.wide { min-height: 160px; }
+  .stage svg { width: 100%; max-width: 240px; height: auto; } .stage.wide svg { max-width: 100%; }
+  .small { display: flex; gap: 14px; align-items: center; margin-top: 10px; font-size: 12px; color: #777; }
+  .small svg { width: 40px; height: 40px; } .small svg.s2 { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rozet logo alternatifleri</h1>
+  <p class="lead">Gözlük ve bıyık karakteri korunarak mühür/rozet içine yerleştirildi. Üstten bir palet seçin; tüm alternatifler o renklerle çizilir. Her kartın altında küçük boyut (favicon) önizlemesi var. Beğendiğiniz alternatifin harfini ve paleti yazmanız yeterli.</p>
+</header>
+<div class="palettes" id="palettes"></div>
+<div class="grid" id="grid"></div>
+
+<script>
+const PALETTES = [
+  { id: "P1", name: "Mevcut: lacivert · turuncu", ink: "#012538", accent: "#FB9833", paper: "#FCEFEF", mid: "#1B768E" },
+  { id: "P2", name: "Bordo · altın", ink: "#5B1A2A", accent: "#C9A24B", paper: "#F7F1E3", mid: "#8C3B4A" },
+  { id: "P3", name: "Gece mavisi · bakır", ink: "#0F2A44", accent: "#C0743F", paper: "#F1EAE0", mid: "#3D6A8A" },
+  { id: "P4", name: "Orman yeşili · hardal", ink: "#1F3B33", accent: "#D9A441", paper: "#F3EFE4", mid: "#4F7A68" },
+  { id: "P5", name: "Antrasit · mercan", ink: "#23262B", accent: "#E0674F", paper: "#F5F3F0", mid: "#5C6670" },
+];
+
+// The glasses + moustache from the current logo, centred on (0,0), about 114 wide.
+function face(line, moustache, sw = 1) {
+  return `<g transform="translate(-100 -95)">
+    <g fill="none" stroke="${line}" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="${6.5*sw}" d="M45 56 L96 60 Q99 60 98 64 L93 82 Q91 88 85 88 L59 88 Q52 88 50 82 L44 60 Q43 56 45 56 Z"/>
+      <path stroke-width="${6.5*sw}" d="M155 56 L104 60 Q101 60 102 64 L107 82 Q109 88 115 88 L141 88 Q148 88 150 82 L156 60 Q157 56 155 56 Z"/>
+      <path stroke-width="${12*sw}" d="M46 57 L95 61 M154 57 L105 61"/>
+      <path stroke-width="${6*sw}" d="M97 65 Q100 61 103 65"/>
+    </g>
+    <g transform="translate(100 118) scale(.62) translate(-100 -163)">
+      <path fill="${moustache}" d="M100 156 C90 143 70 142 55 154 C43 164 28 168 17 157 C13 175 33 189 58 184 C77 180 91 171 100 165 C109 171 123 180 142 184 C167 189 187 175 183 157 C172 168 157 164 145 154 C130 142 110 143 100 156 Z"/>
+      <path d="M17 157 C14 149 19 142 26 143 M183 157 C186 149 181 142 174 143" fill="none" stroke="${moustache}" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>`;
+}
+
+let uid = 0;
+// Text set on a circle: top arc reads left→right, bottom arc reads left→right too.
+function ringText(r, top, bottom, color, size, spacing = 2) {
+  const id = `t${uid++}`;
+  return `<defs>
+      <path id="${id}a" d="M ${-r} 0 A ${r} ${r} 0 0 1 ${r} 0"/>
+      <path id="${id}b" d="M ${-r} 0 A ${r} ${r} 0 0 0 ${r} 0"/>
+    </defs>
+    <text fill="${color}" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${size}" letter-spacing="${spacing}">
+      <textPath href="#${id}a" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+    ${bottom ? `<text fill="${color}" font-family="'Segoe UI', Inter, Arial, sans-serif" font-weight="600" font-size="${size*0.78}" letter-spacing="${spacing+1}" dominant-baseline="hanging">
+      <textPath href="#${id}b" startOffset="50%" text-anchor="middle">${bottom}</textPath></text>` : ""}`;
+}
+const star = (x, y, r, c) => {
+  const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI/2 + i*Math.PI/5, rr = i % 2 ? r*0.45 : r; return `${(x+rr*Math.cos(a)).toFixed(1)},${(y+rr*Math.sin(a)).toFixed(1)}`; }).join(" ");
+  return `<polygon points="${pts}" fill="${c}"/>`;
+};
+function scallop(R, n, depth) {
+  let d = "";
+  for (let i = 0; i <= n*2; i++) {
+    const a = i * Math.PI / n, r = i % 2 ? R - depth : R;
+    d += `${i ? "L" : "M"}${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)} `;
+  }
+  return d + "Z";
+}
+
+const VARIANTS = [
+  { k: "A", t: "Klasik mühür", d: "Çift halka, üstte ad, altta 'Yeminli Tercüme · 1982'. Resmî ve güven veren.",
+    svg: (p) => `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+      <circle r="116" fill="${p.ink}"/><circle r="108" fill="none" stroke="${p.accent}" stroke-width="2.5"/>
+      <circle r="70" fill="${p.paper}"/><circle r="74" fill="none" stroke="${p.accent}" stroke-width="2.5"/>
+      ${ringText(86, "ÖNDER SAN", "YEMİNLİ TERCÜME", p.paper, 20, 4)}
+      ${star(-90, 8, 6, p.accent)}${star(90, 8, 6, p.accent)}
+      <g transform="translate(0 2) scale(.95)">${face(p.ink, p.accent)}</g>
+      <text y="56" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="${p.ink}">1982</text>
+    </svg>` },
+  { k: "B", t: "Noter mührü (tırtıllı)", d: "Kenarı tırtıllı damga, ortada karakter. Noter/onay çağrışımı en güçlü olan.",
+    svg: (p) => `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="${scallop(118, 36, 7)}" fill="${p.accent}"/>
+      <circle r="104" fill="${p.ink}"/>
+      <circle r="98" fill="none" stroke="${p.paper}" stroke-width="1.5" stroke-dasharray="2 4"/>
+      ${ringText(79, "ÖNDER SAN TERCÜME", "SİZİN DİLİNİZDEN", p.paper, 15, 2)}
+      <circle r="58" fill="none" stroke="${p.accent}" stroke-width="2"/>
+      <g transform="scale(.8)">${face(p.paper, p.accent)}</g>
+    </svg>` },
+  { k: "C", t: "Lastik damga", d: "Tek renk, eğik basılmış kaşe görünümü. Samimi, el yapımı his.",
+    svg: (p) => `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-8)">
+        <circle r="110" fill="none" stroke="${p.ink}" stroke-width="7"/>
+        <circle r="98" fill="none" stroke="${p.ink}" stroke-width="2"/>
+        ${ringText(80, "★ ÖNDER SAN ★", "YEMİNLİ · NOTER ONAYLI", p.ink, 17, 3)}
+        <rect x="-82" y="-14" width="164" height="0" />
+        <g transform="translate(0 -4) scale(.78)">${face(p.ink, p.ink)}</g>
+      </g>
+    </svg>` },
+  { k: "D", t: "Rozet + kurdele", d: "Madalya gibi: altta 'Yeminli Tercüme' yazan kurdele bant. Ödül/kalite vurgusu.",
+    svg: (p) => `<svg viewBox="-120 -120 240 250" xmlns="http://www.w3.org/2000/svg">
+      <circle r="100" fill="${p.ink}"/>
+      <circle r="92" fill="none" stroke="${p.accent}" stroke-width="3"/>
+      ${ringText(74, "ÖNDER SAN", "", p.paper, 22, 5)}
+      <g transform="translate(0 6) scale(.82)">${face(p.paper, p.accent)}</g>
+      <path d="M-118 62 L118 62 L104 80 L118 98 L-118 98 L-104 80 Z" fill="${p.accent}"/>
+      <path d="M-96 62 L96 62 L96 98 L-96 98 Z" fill="${p.accent}" stroke="${p.ink}" stroke-width="2"/>
+      <text y="86" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="${p.ink}">YEMİNLİ TERCÜME</text>
+    </svg>` },
+  { k: "E", t: "Sekizgen mühür", d: "Köşeli, modern bir mühür formu; küçük boyutta da net okunur.",
+    svg: (p) => {
+      const oct = (r) => Array.from({ length: 8 }, (_, i) => { const a = Math.PI/8 + i*Math.PI/4; return `${(r*Math.cos(a)).toFixed(1)},${(r*Math.sin(a)).toFixed(1)}`; }).join(" ");
+      return `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="${oct(118)}" fill="${p.ink}"/>
+        <polygon points="${oct(106)}" fill="none" stroke="${p.accent}" stroke-width="3"/>
+        <circle r="66" fill="${p.paper}"/>
+        ${ringText(84, "ÖNDER SAN", "1982 · TERCÜME", p.paper, 18, 4)}
+        <g transform="scale(.9)">${face(p.ink, p.accent)}</g>
+      </svg>`; } },
+  { k: "F", t: "Minimal halka", d: "Yazısız, sadece ince çift halka ve karakter. Favicon ve sosyal medya profili için ideal.",
+    svg: (p) => `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+      <circle r="116" fill="${p.accent}"/>
+      <circle r="104" fill="${p.ink}"/>
+      <g transform="scale(1.25)">${face(p.paper, p.accent, 1.1)}</g>
+    </svg>` },
+];
+
+const LOCKUP = (p, v) => `<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(100 100) scale(.78)">${v.svg(p).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
+  <text x="210" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${p.ink}">Önder San</text>
+  <path d="M212 116 h330" stroke="${p.accent}" stroke-width="2.5"/>
+  <text x="213" y="148" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="7" fill="${p.mid}">YEMİNLİ TERCÜME</text>
+</svg>`;
+
+let current = PALETTES[0];
+function render() {
+  document.getElementById("palettes").innerHTML = PALETTES.map((p) =>
+    `<button data-id="${p.id}" class="${p.id === current.id ? "on" : ""}"><span class="sw">${[p.ink, p.mid, p.accent, p.paper].map((c) => `<i style="background:${c}"></i>`).join("")}</span>${p.id} · ${p.name}</button>`).join("");
+  const cards = VARIANTS.map((v) => {
+    const s = v.svg(current);
+    return `<div class="card"><h2>${v.k} · ${v.t}</h2><p>${v.d}</p>
+      <div class="stage" style="background:${current.paper}">${s}</div>
+      <div class="small">Küçük: ${s.replace("<svg", '<svg class="s1"')} ${s.replace("<svg", '<svg class="s2"')} · koyu zemin:
+        <span style="background:${current.ink};padding:4px;border-radius:6px;display:inline-flex">${s.replace("<svg", '<svg class="s1"')}</span></div></div>`;
+  });
+  const lock = VARIANTS.filter((v) => ["A", "B", "F"].includes(v.k)).map((v) =>
+    `<div class="card" style="grid-column: span 2"><h2>Yatay kullanım · ${v.k}</h2><p>Sitenin üst menüsünde logo + yazı birlikte.</p>
+      <div class="stage wide" style="background:#fff">${LOCKUP(current, v)}</div></div>`);
+  document.getElementById("grid").innerHTML = cards.join("") + lock.join("");
+  document.querySelectorAll(".palettes button").forEach((b) => b.onclick = () => { current = PALETTES.find((p) => p.id === b.dataset.id); render(); });
+}
+render();
+</script>
+</body>
+</html>

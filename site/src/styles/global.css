@@ -1,23 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
-/* Önder San Tercüme — palette chosen by the owner:
-   #012538 navy · #1B768E teal · #FB9833 orange · #FCEFEF blush white · #4D555B slate.
-   Text pairs checked for WCAG 4.5:1: navy on #FCEFEF and on white, white on navy and teal,
-   navy on orange, orange on navy, slate on #FCEFEF. Orange is never text on light surfaces. */
+/* Önder San Tercüme — "Professional Color Palette" chosen by the owner (2026-12-23):
+   #1A2E40 midnight navy · #4B6B88 steel blue · #5D7260 forest sage · #DECBB7 warm sand ·
+   #2C2E35 charcoal · #C89241 golden ochre; page background #F7F4EF.
+   Text pairs checked for WCAG 4.5:1: navy on background (12.7) and on sand tint (11.1), steel on
+   background (5.1) and on white (5.6), white on steel (5.6) and on navy (13.9), navy on ochre (5.1),
+   ochre on navy (5.1), muted #4E535C on background (7.1). Ochre is never text on light surfaces. */
 @theme {
-  --color-background: #FCEFEF;
-  --color-foreground: #012538;
-  --color-ink: #012538;
-  --color-primary: #1B768E;
+  --color-background: #F7F4EF;
+  --color-foreground: #1A2E40;
+  --color-ink: #1A2E40;
+  --color-primary: #4B6B88;
   --color-primary-foreground: #FFFFFF;
-  --color-accent: #FB9833;
-  --color-sheen: #1B768E;
-  --color-robin: #9CCBD8;
-  --color-secondary: #F6E2E2;
-  --color-secondary-foreground: #012538;
-  --color-muted-foreground: #4D555B;
-  --color-border: #EBD5D5;
+  --color-accent: #C89241;
+  --color-sheen: #4B6B88;
+  --color-robin: #B9C9D6;
+  --color-sage: #5D7260;
+  --color-sand: #DECBB7;
+  --color-charcoal: #2C2E35;
+  --color-secondary: #EFE4D6;
+  --color-secondary-foreground: #1A2E40;
+  --color-muted-foreground: #4E535C;
+  --color-border: #E3D6C6;
   --color-destructive: #B3261E;
 
   --radius-lg: 20px;
