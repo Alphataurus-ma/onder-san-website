@@ -1,13 +1,12 @@
 import { EMAIL, OFFICES, WHATSAPP_NUMBER } from "./contact";
 import { SERVICES } from "./services";
 
-// SEO values for the head. While the editor migration is not finalized, Wix's page SEO settings
-// still belong to the old Editor pages, so the new pages carry their own tags (lib/../Layout).
+// SEO values for the head; every page carries its own tags (layouts/Layout.astro).
 export const SITE_URL = "https://www.ondersantercume.com";
 export const SITE_NAME = "Önder San Tercüme";
-/** 1200×630 share image in the site's Wix Media (source: design/share/og.html). */
-export const SHARE_IMAGE = "https://static.wixstatic.com/media/2b0d8b_2835b988c1a74e3984f91dc892df70bc~mv2.png";
-/** Google Search Console ownership token, copied from the site's Wix SEO settings. */
+/** 1200×630 share image, public/og-image.png (source: design/share/og.html). */
+export const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
+/** Google Search Console ownership token (HTML-tag method), carried over from the old Wix site. */
 export const GOOGLE_SITE_VERIFICATION = "82fIeiqM6YnqvJjBxL_s5zyqhGJO5DcXKbETbQLroCI";
 
 /** Absolute canonical URL for a path: no query, no trailing slash except the root. */
@@ -42,7 +41,6 @@ export function structuredData(description: string) {
           itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.text } })),
         },
       },
-      // Wix adds its own WebSite and LocalBusiness blocks from the site settings; no WebSite node here.
     ],
   };
 }

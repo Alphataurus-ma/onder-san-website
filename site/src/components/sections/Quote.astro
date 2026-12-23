@@ -1,16 +1,6 @@
 ---
 import QuoteForm from "../forms/QuoteForm";
-import { getForm } from "../../wix/forms/forms";
-import type { FormDto } from "../../wix/forms/types";
-import { QUOTE_FORM_ID, UPLOAD_TARGET } from "../../lib/quote-config";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "../../lib/contact";
-
-let form: FormDto | null = null;
-try {
-  form = await getForm(QUOTE_FORM_ID);
-} catch {
-  // The island loads the schema itself and shows the real error if it fails again.
-}
 ---
 <section id="teklif" class="relative overflow-hidden bg-primary text-white px-5 md:px-10 py-20 md:py-28">
   <div class="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-start">
@@ -24,7 +14,7 @@ try {
       </a>
     </div>
     <div data-reveal data-delay="1">
-      <QuoteForm client:load formId={QUOTE_FORM_ID} uploadTarget={UPLOAD_TARGET} initialForm={form ?? undefined} />
+      <QuoteForm client:load />
     </div>
   </div>
 </section>

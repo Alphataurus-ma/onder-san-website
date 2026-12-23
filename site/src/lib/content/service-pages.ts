@@ -143,6 +143,49 @@ export const SERVICE_PAGES: LandingPage[] = [
     ],
   },
   {
+    slug: "yurtdisi-egitim-danismanligi",
+    title: "Yurt Dışı Eğitim Danışmanlığı | Önder San Tercüme",
+    description: "Yurt dışında üniversite, yüksek lisans veya dil okulu için program seçimi, başvuru dosyası, belge tercümesi ve öğrenci vizesinde rehberlik.",
+    kicker: "Yurt dışında eğitim",
+    h1: "Yurt dışı eğitim danışmanlığı",
+    intro: "Yurt dışında üniversite, yüksek lisans ya da dil okulu planlıyorsanız, başvurunun en çok zaman alan kısmı belgelerdir: doğru programı seçmek, istenen evrakı eksiksiz hazırlamak, tercüme ve onaylarını zamanında tamamlamak. Önder San Tercüme olarak bu süreçte yanınızdayız.",
+    sections: [
+      {
+        h: "Kimler için?",
+        list: [
+          "Yurt dışında lisans eğitimi almak isteyen lise öğrencileri ve aileleri",
+          "Yüksek lisans ya da doktora başvurusu yapacak mezunlar",
+          "Dil okulu, yaz okulu veya değişim programına katılacak öğrenciler",
+          "Yurt dışında aldığı diplomayı Türkiye'de kullanacak olanlar",
+        ],
+      },
+      {
+        h: "Neler yapıyoruz?",
+        list: [
+          "Hedeflerinize, bütçenize ve dil seviyenize uygun ülke ve program seçeneklerini birlikte değerlendirme",
+          "Okulların istediği belgelerin listesini çıkarma ve başvuru takvimini planlama",
+          "Diploma, transkript, öğrenci belgesi ve not dökümlerinin yeminli tercümesi; noter onayı ve apostil",
+          "Niyet mektubu, özgeçmiş ve referans mektuplarının çevirisi ve dil açısından gözden geçirilmesi",
+          "Kabul sonrası öğrenci vizesi için gereken belgelerin hazırlanması ve tercümesi",
+          "Dönüşte diploma denkliği başvurusu için gereken belgelerin tercümesi",
+        ],
+      },
+      {
+        h: "Nasıl ilerliyoruz?",
+        p: [
+          "Önce hangi ülkede, hangi seviyede ve hangi alanda okumak istediğinizi, elinizdeki belgeleri ve takviminizi konuşuyoruz. Ardından başvuru dosyanız için yapılması gerekenleri ve tercüme edilecek belgeleri birlikte belirliyoruz.",
+          "Kabul koşulları, son başvuru tarihleri ve istenen belgeler her okulda ve her yıl değişebilir. Bu nedenle her adımı başvurduğunuz okulun ve ilgili konsolosluğun güncel duyurusuna göre planlıyoruz. Kabul kararını okul, vize kararını ise konsolosluk verir; biz başvurunuzun eksiksiz ve doğru hazırlanmasına destek oluyoruz.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Okul kabulü veya vize garantisi veriyor musunuz?", a: "Hayır. Kabul kararını okul, vize kararını ilgili konsolosluk verir. Biz başvuru dosyanızın eksiksiz, doğru tercüme edilmiş ve zamanında hazır olması için destek veriyoruz." },
+      { q: "Hangi ülkeler için destek veriyorsunuz?", a: "Başvuracağınız ülkeyi ve okulu belirtin; belgelerin hangi dilde ve hangi onayla istendiğine göre sizinle birlikte yol haritası çıkaralım." },
+      { q: "Diploma ve transkriptim için hangi onay gerekir?", a: "Okula ve ülkeye göre değişir. Bazı okullar yeminli tercümeyi yeterli görür; bazıları noter onayı, apostil ya da konsolosluk onayı ister. Okulun istediği onay türünü birlikte netleştiririz." },
+      { q: "Ücret ne kadar?", a: "İhtiyacınız olan destek ve tercüme edilecek belgelere göre değişir. Formdan bize kısaca planınızı yazın ve belgelerinizi yükleyin; size teklifle dönelim." },
+    ],
+  },
+  {
     slug: "yurtdisi-misafir-agirlama",
     title: "Yurtdışı Misafir Ağırlama ve Refakat | Önder San Tercüme",
     description: "Yabancı iş ortaklarınızın ziyaretlerinde karşılama, refakat ve sözlü tercüme desteği.",

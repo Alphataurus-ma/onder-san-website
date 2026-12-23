@@ -1,5 +1,6 @@
-# wix integration
+# wix (old hosting) and netlify local state
 .wix/
+.netlify/
 
 # build output
 dist/

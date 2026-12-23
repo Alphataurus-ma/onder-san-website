@@ -14,7 +14,7 @@ describe("structuredData", () => {
     const d = structuredData("x");
     const biz = d["@graph"][0] as any;
     expect(biz["@type"]).toBe("ProfessionalService");
-    expect(biz.hasOfferCatalog.itemListElement).toHaveLength(6);
+    expect(biz.hasOfferCatalog.itemListElement).toHaveLength(7);
     expect(d["@graph"]).toHaveLength(1);
   });
 });

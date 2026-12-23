@@ -1,21 +1,16 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import wix from "@wix/astro";
-import wixPages from "@wix/astro-pages";
 import react from "@astrojs/react";
-import wixHostingAdapter from "@wix/astro-wix-hosting-adapter";
+import sitemap from "@astrojs/sitemap";
 
-// https://astro.build/config
+// Static build served by Netlify (see netlify.toml). Pages are emitted as `<path>.html` so the
+// served URLs have no trailing slash, matching the canonical URLs in src/lib/seo.ts.
 export default defineConfig({
+  site: "https://www.ondersantercume.com",
+  output: "static",
+  trailingSlash: "never",
+  build: { format: "file" },
   vite: { plugins: [tailwindcss()] },
-  integrations: [wix(), wixPages(), react()],
-  security: { checkOrigin: false },
-  adapter: wixHostingAdapter(),
-
-  image: {
-    domains: ["static.wixstatic.com"],
-  },
-
-  output: "server",
+  integrations: [react(), sitemap()],
 });

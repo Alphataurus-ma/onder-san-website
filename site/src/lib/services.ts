@@ -1,6 +1,6 @@
 export type Service = { slug: string; title: string; text: string; icon: string };
 
-/** The six services from the current site. `icon` is inner SVG markup for a 48×48 stroke icon. */
+/** The services offered on the site. `icon` is inner SVG markup for a 48×48 stroke icon. */
 export const SERVICES: Service[] = [
   {
     slug: "noter-onayli-yeminli-tercume",
@@ -31,6 +31,12 @@ export const SERVICES: Service[] = [
     title: "Vize Danışmanlık",
     text: "Vize başvurusu için gereken belgelerin hazırlanması, tercümesi ve onay süreçlerinde rehberlik.",
     icon: '<rect x="8" y="6" width="28" height="36" rx="3"/><circle cx="22" cy="20" r="6"/><path d="M14 34h16"/><path d="M36 16h4v20h-4"/>',
+  },
+  {
+    slug: "yurtdisi-egitim-danismanligi",
+    title: "Yurt Dışı Eğitim Danışmanlığı",
+    text: "Yurt dışında okumak isteyenler için program seçimi, başvuru dosyasının hazırlanması, belge tercümesi ve öğrenci vizesi süreçlerinde rehberlik.",
+    icon: '<path d="M4 18l20-10 20 10-20 10z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/><path d="M44 18v12"/>',
   },
   {
     slug: "yurtdisi-misafir-agirlama",
