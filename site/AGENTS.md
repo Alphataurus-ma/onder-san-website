@@ -23,7 +23,10 @@ dashboard `https://manage.wix.com/dashboard/1e9ad222-7a19-4e08-bf75-7f9a449c029f
 `wix.config.json` points at it. Quote form "Teklif Talebi" `808d199b-fafe-4faa-b022-d405cc03988a`.
 The old migrated sites (`12c5f0bd-…`, `eaf2e9bd-…`) belonged to the owner's Wix account, which was
 closed on 2026-12-24; do not deploy to them. ondersantercume.com is still registered at Wix in that
-closed account; it can only be connected after the owner recovers the account. Email forwarding
+closed account; it can only be connected after the owner recovers the account. The site's domain
+is now **ondersantercume.com.tr** (registered at Natro, nameservers ns10/ns11.wixdns.net, so DNS is
+managed in Wix); `SITE_URL` in `src/lib/seo.ts` is `https://www.ondersantercume.com.tr`. The contact
+email stays info@ondersantercume.com. Email forwarding
 for info@ is ImprovMX (MX + SPF TXT records): keep those records when DNS moves.
 The `master` branch holds the static Netlify version of the same site; this `wix` branch is the
 Wix Headless version.

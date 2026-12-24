@@ -2,7 +2,7 @@ import { EMAIL, OFFICES, WHATSAPP_NUMBER } from "./contact";
 import { SERVICES } from "./services";
 
 // SEO values for the head; every page carries its own tags (layouts/Layout.astro).
-export const SITE_URL = "https://www.ondersantercume.com";
+export const SITE_URL = "https://www.ondersantercume.com.tr";
 export const SITE_NAME = "Önder San Tercüme";
 /** 1200×630 share image, public/og-image.png (source: design/share/og.html). */
 export const SHARE_IMAGE = `${SITE_URL}/og-image.png`;
