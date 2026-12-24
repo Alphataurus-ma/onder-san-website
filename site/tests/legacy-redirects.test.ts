@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { legacyTarget, netlifyRules } from "../src/lib/legacy-redirects";
+import { legacyTarget } from "../src/lib/legacy-redirects";
 
 describe("legacyTarget", () => {
   it("maps the old pages to their sections", () => {
@@ -16,14 +15,6 @@ describe("legacyTarget", () => {
     expect(legacyTarget("/")).toBeNull();
     expect(legacyTarget("/kvkk")).toBeNull();
     expect(legacyTarget("/servicesx")).toBeNull();
-  });
-});
-
-describe("netlify.toml", () => {
-  const toml = readFileSync("netlify.toml", "utf8");
-  it("serves every legacy rule as a forced 301", () => {
-    for (const { from, to } of netlifyRules()) {
-      expect(toml, from).toContain(`from = "${from}"\n  to = "${to}"\n  status = 301\n  force = true`);
-    }
+    expect(legacyTarget("/api/wix/media-upload")).toBeNull();
   });
 });

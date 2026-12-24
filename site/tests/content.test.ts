@@ -34,7 +34,7 @@ describe("landing page content", () => {
     for (const p of LANGUAGE_PAGES) expect(legacyTarget(`/diller/${p.slug}`)).toBeNull();
     expect(legacyTarget("/sss")).toBeNull();
   });
-  it("has a fixed page file for every service and language (the routes stay explicit)", () => {
+  it("has a fixed page file for every service and language (so Wix lists it in the sitemap)", () => {
     for (const p of SERVICE_PAGES) expect(existsSync(`src/pages/hizmetler/${p.slug}.astro`), p.slug).toBe(true);
     for (const p of LANGUAGE_PAGES) expect(existsSync(`src/pages/diller/${p.slug}.astro`), p.slug).toBe(true);
   });
