@@ -40,10 +40,13 @@ Wix Headless version.
 - Astro `output: "server"` on `@wix/astro-wix-hosting-adapter`; React only for the form island.
   Tailwind v4 with brand tokens in `src/styles/global.css` `@theme` (navy #1A2E40, steel #4B6B88,
   sage #5D7260, sand #DECBB7, charcoal #2C2E35, ochre #C89241, bg #F7F4EF).
-- Logo: A1 seal (glasses, moustache, "1982" mouth). Sources and generator output live in
-  `design/logos/rozet/` (`a1-*.svg`); copied to `public/logo.svg`, `logo-koyu.svg`,
-  `simge-koyu.svg`, `icons/logo-simge.svg` and the text-free `icons/simge.svg` (PNG icons and
-  `public/og-image.png` are rendered from it with sharp; OG source `design/share/og-a1.svg`).
+- Logo (since 2026-12-25): the A1 seal ring with a realistic tawny owl inside (round navy
+  spectacles, handlebar moustache, black pipe with gold trim, perched on a book), drawn in
+  `design/logos/baykus/owl.mjs`. Generator `design/logos/baykus/build.mjs` writes `logo.svg`,
+  `logo-koyu.svg`, `simge-koyu.svg`, `logo-simge.svg`, the text-free `simge.svg` and `og.svg`
+  (`node build.mjs . ../../share/og-a1.svg`); copy them to `public/` and `public/icons/`, then
+  `node render.cjs <site>/node_modules/sharp <site>/public` renders the PNG icons and
+  `og-image.png`. The previous glasses-and-moustache face is in `design/logos/rozet/` (`a1-*.svg`).
 - `src/pages/index.astro` is a one-page scroll composed of `components/sections/*`; anchors
   (`#hizmetler`, `#iletisim`, …) are linked from the header and redirects.
 - Landing pages: copy lives in `src/lib/content/` (service/language pages, FAQ) and is rendered by
