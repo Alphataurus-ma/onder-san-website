@@ -41,7 +41,7 @@ Wix Headless version.
   Tailwind v4 with brand tokens in `src/styles/global.css` `@theme` (navy #1A2E40, steel #4B6B88,
   sage #5D7260, sand #DECBB7, charcoal #2C2E35, ochre #C89241, bg #F7F4EF).
 - Logo (since 2026-12-25): the A1 seal ring with a realistic tawny owl inside (round navy
-  spectacles, handlebar moustache, black pipe with gold trim, perched on a book), drawn in
+  spectacles, handlebar moustache, black pipe with gold trim, perched on a book whose cover reads "1982"), drawn in
   `design/logos/baykus/owl.mjs`. Generator `design/logos/baykus/build.mjs` writes `logo.svg`,
   `logo-koyu.svg`, `simge-koyu.svg`, `logo-simge.svg`, the text-free `simge.svg` and `og.svg`
   (`node build.mjs . ../../share/og-a1.svg`); copy them to `public/` and `public/icons/`, then

@@ -17,7 +17,7 @@ function seal(id, ring) {
 <text fill="${C.sand}" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="20" letter-spacing="4"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">ÖNDER SAN</textPath></text>
 <text fill="${C.sand}" font-family="'Segoe UI', Inter, Arial, sans-serif" font-weight="600" font-size="15.6" letter-spacing="5" dominant-baseline="hanging"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">YEMİNLİ TERCÜME</textPath></text>
 <polygon fill="${C.ochre}" points="-90.0,2.0 -88.4,5.8 -84.3,6.1 -87.4,8.8 -86.5,12.9 -90.0,10.7 -93.5,12.9 -92.6,8.8 -95.7,6.1 -91.6,5.8"/><polygon fill="${C.ochre}" points="90.0,2.0 91.6,5.8 95.7,6.1 92.6,8.8 93.5,12.9 90.0,10.7 86.5,12.9 87.4,8.8 84.3,6.1 88.4,5.8"/>
-<clipPath id="${id}c"><circle r="70"/></clipPath><g clip-path="url(#${id}c)">${owlAt(0.66, 2)}</g>`;
+<clipPath id="${id}c"><circle r="70"/></clipPath><g clip-path="url(#${id}c)">${owlAt(0.66, -2)}</g>`;
 }
 const lockup = (id, ring, name, sub) => `<g transform="translate(100 100) scale(.78)">${seal(id, ring)}</g>
 <text x="210" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="${name}">Önder San</text>
@@ -30,11 +30,11 @@ export const files = {
   "simge-koyu.svg": svg("-120 -120 240 240", LABEL, seal("s", C.navy)),
   "icons/logo-simge.svg": svg("-120 -120 240 240", LABEL, seal("l", C.navy)),
   "icons/simge.svg": svg("-120 -120 240 240", "Önder San Tercüme simgesi", `<circle r="118" fill="${C.navy}"/><circle r="104" fill="none" stroke="${C.ochre}" stroke-width="5"/><circle r="96" fill="${C.sand}"/>
-<clipPath id="ic"><circle r="96"/></clipPath><g clip-path="url(#ic)">${owlAt(0.9, 4)}</g>`),
+<clipPath id="ic"><circle r="96"/></clipPath><g clip-path="url(#ic)">${owlAt(0.9, 0)}</g>`),
   "logo.svg": svg("0 0 620 200", "Önder San Yeminli Tercüme logosu", lockup("y", C.navy, C.navy, C.steel)),
   "logo-koyu.svg": svg("0 0 620 200", "Önder San Yeminli Tercüme logosu", lockup("k", C.charcoal, C.sand, C.ochre)),
   "og-mark": `<g transform="translate(250 300) scale(1.45)"><circle r="118" fill="${C.navy}"/><circle r="104" fill="none" stroke="${C.ochre}" stroke-width="5"/><circle r="96" fill="${C.sand}"/>
-<clipPath id="oc"><circle r="96"/></clipPath><g clip-path="url(#oc)">${owlAt(0.9, 4)}</g></g>`,
+<clipPath id="oc"><circle r="96"/></clipPath><g clip-path="url(#oc)">${owlAt(0.9, 0)}</g></g>`,
 };
 const out = process.argv[2] ?? ".";
 // Share image: the A1 OG source with its mark swapped for the owl.

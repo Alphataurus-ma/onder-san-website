@@ -167,9 +167,11 @@ ${tufts}
 <g transform="translate(100 120) scale(.46) translate(-100 -163)"><path fill="url(#${p}must)" d="${MUSTACHE}"/>
 <path d="M17 157 C14 149 19 142 26 143 M183 157 C186 149 181 142 174 143" fill="none" stroke="#3B2414" stroke-width="7" stroke-linecap="round"/></g>
 <path d="${hair}" fill="none" stroke="#A06A3A" stroke-width=".45" opacity=".75"/>
-<path d="M40 190 L160 190 L162 200 L38 200 Z" fill="url(#${p}book)"/>
+<path d="M40 190 L160 190 L162 212 L38 212 Z" fill="url(#${p}book)"/>
 <path d="M44 190 L156 190 L156 193 L44 193 Z" fill="#EADFC8"/><path d="M44 191.5 H156" stroke="#C8B48E" stroke-width=".5"/>
-<path d="M38 200 L162 200 L162 203 L38 203 Z" fill="#C89241"/>
+<path d="M38 212 L162 212 L162 215 L38 215 Z" fill="#C89241"/>
+<path d="M58 196 H142 M58 209 H142" stroke="#C89241" stroke-width=".6" opacity=".8"/>
+<text x="100" y="206.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" letter-spacing="3" fill="#E0B05E">1982</text>
 <g fill="#7A5A38"><path d="M80 182 C76 186 76 190 80 191 L94 191 C96 188 94 183 90 181 Z"/><path d="M120 182 C124 186 124 190 120 191 L106 191 C104 188 106 183 110 181 Z"/></g>
 <g fill="none" stroke="#151110" stroke-width="2" stroke-linecap="round"><path d="M80 190 q-2 3 0 5 M86 191 q-1 3 1 5 M92 191 q0 3 2 4.5 M120 190 q2 3 0 5 M114 191 q1 3 -1 5 M108 191 q0 3 -2 4.5"/></g>
 </g>`;
