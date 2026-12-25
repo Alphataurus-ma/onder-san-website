@@ -58,3 +58,23 @@ describe("filesToValue", () => {
       .toBe("a.pdf — https://x/a\nb.png — https://x/b");
   });
 });
+
+describe("resolveUploadTarget", () => {
+  it("prefers the configured id, else finds the documents field by id prefix or label", async () => {
+    const { resolveUploadTarget } = await import("../src/lib/quote-config");
+    expect(resolveUploadTarget([{ target: "x" }, { target: "belgeleriniz_8mvnx5" }])).toBe("belgeleriniz_8mvnx5");
+    expect(resolveUploadTarget([{ target: "belgeleriniz_abc123" }], "belgeleriniz_old")).toBe("belgeleriniz_abc123");
+    expect(resolveUploadTarget([{ target: "docs_1", label: "Belgeleriniz" }], "nope")).toBe("docs_1");
+    expect(resolveUploadTarget([{ target: "ad_soyad" }], "nope")).toBeUndefined();
+    expect(resolveUploadTarget(undefined)).toBeUndefined();
+  });
+});
+
+describe("publicFileUrl", () => {
+  it("swaps the usrfiles.com host for static.wixstatic.com", async () => {
+    const { publicFileUrl } = await import("../src/lib/uploads");
+    expect(publicFileUrl("https://1e9ad222-7a19-4e08-bf75-7f9a449c029f.usrfiles.com/ugd/4b098d_abc.pdf"))
+      .toBe("https://static.wixstatic.com/ugd/4b098d_abc.pdf");
+    expect(publicFileUrl("https://static.wixstatic.com/media/x.jpg")).toBe("https://static.wixstatic.com/media/x.jpg");
+  });
+});

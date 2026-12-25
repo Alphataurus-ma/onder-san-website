@@ -1,4 +1,5 @@
 ---
+import { GA_MEASUREMENT_ID } from "../lib/analytics";
 import { EMAIL, WHATSAPP_DISPLAY, whatsappUrl } from "../lib/contact";
 import { SERVICE_PAGES } from "../lib/content/service-pages";
 import { LANGUAGE_PAGES } from "../lib/content/language-pages";
@@ -35,6 +36,7 @@ const year = new Date().getFullYear();
         <li><a class="hover:text-accent" href="/sss">Sık sorulan sorular</a></li>
         <li><a class="hover:text-accent" href="/#teklif">Teklif al</a></li>
         <li><a class="hover:text-accent" href="/kvkk">KVKK Aydınlatma Metni</a></li>
+        {GA_MEASUREMENT_ID && <li><a class="hover:text-accent" href="/kvkk#cerezler" data-cerez-tercih>Çerez tercihleri</a></li>}
       </ul>
     </div>
   </div>

@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = "905434301469";
 export const WHATSAPP_DISPLAY = "+90 543 430 14 69";
 export const DEFAULT_WHATSAPP_MESSAGE = "Merhaba, tercüme için bilgi almak istiyorum.";
-export const EMAIL = "info@ondersantercume.com";
+export const EMAIL = "info@ondersantercume.com.tr";
 
 export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

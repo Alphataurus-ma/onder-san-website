@@ -55,11 +55,19 @@ export async function uploadAll(files: File[], upload: Uploader, cache?: Map<str
       throw new Error(`${file.name} yüklenemedi. Lütfen tekrar deneyin.`);
     }
     if (!res.url) throw new Error(`${file.name} yüklenemedi. Lütfen tekrar deneyin.`);
-    const item = { name: file.name, url: res.url };
+    const item = { name: file.name, url: publicFileUrl(res.url) };
     cache?.set(fileKey(file), item);
     out.push(item);
   }
   return out;
+}
+
+/** Wix returns links on <siteId>.usrfiles.com, which some Turkish connections cannot open (the
+ *  TLS handshake is cut, seen 2026-12-25). The same file is served by static.wixstatic.com, so the
+ *  form stores that link instead. Other URLs pass through unchanged. */
+export function publicFileUrl(url: string): string {
+  const m = url.match(/^https:\/\/[^/]+\.usrfiles\.com\/ugd\/([^/?#]+)/);
+  return m ? `https://static.wixstatic.com/ugd/${m[1]}` : url;
 }
 
 export function filesToValue(files: UploadedFile[]): string {

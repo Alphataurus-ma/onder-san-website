@@ -18,7 +18,7 @@ lacks (e.g. `finalize-migration`, `token`) need `npx @wix/cli@latest`.
 
 ## Live site
 
-Site **Newsite** `1e9ad222-7a19-4e08-bf75-7f9a449c029f` in Mert's own Wix account (Site Owner),
+Site **ondersantercume.com.tr** (named "Newsite" until 2026-12-25) `1e9ad222-7a19-4e08-bf75-7f9a449c029f` in Mert's own Wix account (Site Owner),
 dashboard `https://manage.wix.com/dashboard/1e9ad222-7a19-4e08-bf75-7f9a449c029f`;
 `wix.config.json` points at it. Quote form "Teklif Talebi" `808d199b-fafe-4faa-b022-d405cc03988a`.
 The old migrated sites (`12c5f0bd-…`, `eaf2e9bd-…`) belonged to the owner's Wix account, which was
@@ -26,8 +26,12 @@ closed on 2026-12-24; do not deploy to them. ondersantercume.com is still regist
 closed account; it can only be connected after the owner recovers the account. The site's domain
 is now **ondersantercume.com.tr** (registered at Natro, nameservers ns10/ns11.wixdns.net, so DNS is
 managed in Wix); `SITE_URL` in `src/lib/seo.ts` is `https://www.ondersantercume.com.tr`. The contact
-email stays info@ondersantercume.com. Email forwarding
-for info@ is ImprovMX (MX + SPF TXT records): keep those records when DNS moves.
+email is info@ondersantercume.com.tr (`src/lib/contact.ts`): ImprovMX free plan (one domain, Mert's
+account) forwards it to mertakyuzlu@gmail.com and ondermesutsan@gmail.com via MX mx1/mx2.improvmx.com
+and an SPF value in the apex TXT record (which also holds the Search Console token). The old
+ondersantercume.com was removed from ImprovMX on 2026-12-25, so mail to it no longer forwards.
+Google Analytics 4: measurement ID in `src/lib/analytics.ts`, loaded only after the visitor accepts
+the cookie banner (`components/CookieConsent.astro`); the KVKK page has the matching #cerezler section.
 The `master` branch holds the static Netlify version of the same site; this `wix` branch is the
 Wix Headless version.
 
@@ -47,7 +51,14 @@ Wix Headless version.
   `.astro` file** under `pages/hizmetler/` or `pages/diller/` — Wix's sitemap ignores dynamic
   `[slug]` routes (a test guards this). Content must not invent prices or turnaround times.
 - SEO: all head tags in `src/layouts/Layout.astro` driven by `src/lib/seo.ts` (canonical, OG,
-  JSON-LD ProfessionalService/Breadcrumb/FAQ; pages pass `extraJsonLd`).
+  JSON-LD ProfessionalService/Breadcrumb/FAQ; pages pass `extraJsonLd`). Wix's Astro middleware
+  also injects dashboard SEO tags (`wix-seo-tag="true"`, "Page | <site name>"); a user SEO pattern for
+  `STATIC_PAGE` with every tag `disabled: true` (set 2026-12-25, incl. the homepage WebSite schema
+  `static-page-home-page-schema`) switches them off; `structuredData` holds our own WebSite entry so the code
+  stays the only source. Wix's `/sitemap.xml` returned 404 on the .com.tr domain, so
+  `pages/site-haritasi.xml.ts` serves our own sitemap; that URL is the one submitted in Google
+  Search Console (Domain property `ondersantercume.com.tr`, verified by a DNS TXT record in the
+  Wix DNS zone, owned by Mert's Google account).
 - Legacy Editor URLs 301 via `src/middleware.ts` + `src/lib/legacy-redirects.ts` (also set in
   the dashboard).
 - Icons live under `public/icons/`: Wix reserves `/favicon.ico` and `/favicon.svg` and serves a
@@ -57,7 +68,13 @@ Wix Headless version.
   caps forms at 10 fields, so files go through the media-upload capability
   (`src/wix/media-upload/`, `pages/api/wix/media-upload.ts`, policy `teklif-belgeleri` in
   `forms-plan.json`) and their URLs are written into a textarea field (`src/lib/uploads.ts`).
-  Uploads only work on the released site. Shipped English validation messages are mapped to
+  Uploads only work on the released site. The documents field is found by `resolveUploadTarget`
+  (`src/lib/quote-config.ts`): field ids change when a form is recreated (on this site it is
+  `belgeleriniz_8mvnx5`; the old `belgeleriniz_4zcln2` left the site without a file picker until
+  2026-12-25). Stored links use static.wixstatic.com (`publicFileUrl`), because `*.usrfiles.com`
+  links did not open from a Turkish connection. Wix sends submission emails to the site owner
+  (mertakyuzlu@gmail.com) from notifications@wix-forms.com; a Gmail filter there (from that
+  address, subject "Teklif Talebi") forwards a copy to ondermesutsan@gmail.com (set 2026-12-25). Shipped English validation messages are mapped to
   Turkish by `src/lib/form-messages-tr.ts`.
 - Contact constants (WhatsApp number, offices, email) are centralized in `src/lib/contact.ts`.
 - `src/wix/*` and `*.generated.ts` come from the Wix kit — extend, don't hand-rewrite.

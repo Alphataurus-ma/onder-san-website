@@ -20,6 +20,16 @@ export function structuredData(description: string) {
     "@context": "https://schema.org",
     "@graph": [
       {
+        // Google takes the site name shown in results from this WebSite entry.
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#site`,
+        name: SITE_NAME,
+        alternateName: ["Önder San", "ondersantercume.com.tr"],
+        url: `${SITE_URL}/`,
+        inLanguage: "tr",
+        publisher: { "@id": `${SITE_URL}/#isletme` },
+      },
+      {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#isletme`,
         name: SITE_NAME,

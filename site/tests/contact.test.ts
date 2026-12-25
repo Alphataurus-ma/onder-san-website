@@ -22,6 +22,6 @@ describe("contact", () => {
   });
 
   it("has the business e-mail", () => {
-    expect(EMAIL).toBe("info@ondersantercume.com");
+    expect(EMAIL).toBe("info@ondersantercume.com.tr");
   });
 });

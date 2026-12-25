@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { FORM_ERROR, useWixForm } from "../../hooks/forms/useWixForm";
 import type { FormDto, FormFieldDto } from "../../wix/forms/types";
 import { uploadMedia } from "../../wix/media-upload/client";
+import { resolveUploadTarget } from "../../lib/quote-config";
 import {
   ACCEPT_ATTR, MAX_FILES, UPLOAD_POLICY_ID, filesToValue, uploadAll, validateFiles, type UploadedFile,
 } from "../../lib/uploads";
@@ -12,8 +13,9 @@ type Props = { formId: string; uploadTarget: string; initialForm?: FormDto };
 const inputCls =
   "w-full rounded-md border border-border bg-white px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-destructive";
 
-export default function QuoteForm({ formId, uploadTarget, initialForm }: Props) {
+export default function QuoteForm({ formId, uploadTarget: preferredTarget, initialForm }: Props) {
   const f = useWixForm(formId, { initialForm });
+  const uploadTarget = resolveUploadTarget(f.form?.fields, preferredTarget) ?? preferredTarget;
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState("");
   const [uploading, setUploading] = useState(false);

@@ -1,0 +1,59 @@
+---
+import { CONSENT_KEY, GA_MEASUREMENT_ID } from "../lib/analytics";
+---
+{GA_MEASUREMENT_ID && (
+  <div
+    id="cerez-bandi"
+    role="dialog"
+    aria-live="polite"
+    aria-label="Çerez tercihi"
+    hidden
+    class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:left-5 sm:bottom-5 z-[55] sm:max-w-md rounded-lg bg-white text-ink shadow-xl shadow-ink/20 border border-ink/10 p-5"
+  >
+    <p class="text-[15px] leading-relaxed">
+      Sitemizin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini
+      kullanıyoruz. Ayrıntılar <a class="text-primary underline" href="/kvkk#cerezler">KVKK Aydınlatma Metni</a>'nde.
+    </p>
+    <div class="mt-4 flex gap-3">
+      <button type="button" data-cerez="granted" class="rounded-control bg-primary text-white px-4 py-2 font-semibold hover:bg-ink transition-colors">Kabul et</button>
+      <button type="button" data-cerez="denied" class="rounded-control border border-ink/20 px-4 py-2 font-semibold hover:bg-secondary transition-colors">Reddet</button>
+    </div>
+  </div>
+)}
+{GA_MEASUREMENT_ID && (
+  <script is:inline define:vars={{ id: GA_MEASUREMENT_ID, key: CONSENT_KEY }}>
+    (function () {
+      var banner = document.getElementById("cerez-bandi");
+      function stored() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+      function save(v) { try { localStorage.setItem(key, v); } catch (e) {} }
+      function loadGa() {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+        gtag("js", new Date());
+        gtag("config", id);
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+        document.head.appendChild(s);
+      }
+      var choice = stored();
+      if (choice === "granted") loadGa();
+      else if (choice !== "denied") banner.hidden = false;
+      banner.addEventListener("click", function (e) {
+        var v = e.target.closest("[data-cerez]");
+        if (!v) return;
+        v = v.getAttribute("data-cerez");
+        save(v);
+        banner.hidden = true;
+        if (v === "granted") loadGa();
+        else if (window.gtag) gtag("consent", "update", { analytics_storage: "denied" });
+      });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest("[data-cerez-tercih]")) { e.preventDefault(); banner.hidden = false; }
+      });
+    })();
+  </script>
+)}
